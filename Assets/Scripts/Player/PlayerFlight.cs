@@ -53,7 +53,7 @@ public class PlayerFlight : MonoBehaviour
     {
         //Read values from control scheme
         var pitchValue = Pitch.ReadValue<float>();
-        var rollValue = Roll.ReadValue<float>();
+        var rollValue = -Roll.ReadValue<float>();
         var yawValue = Yaw.ReadValue<float>();
 
         //Apply values to a vector 3
