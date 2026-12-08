@@ -11,7 +11,9 @@ GameObject:
   - component: {fileID: 3181394885032977761}
   - component: {fileID: 2816936225887261628}
   - component: {fileID: 171363205160958317}
-  - component: {fileID: 4763284265148973889}
+  - component: {fileID: -6601140065180950383}
+  - component: {fileID: 6693865257039239891}
+  - component: {fileID: 7190298323242499827}
   m_Layer: 0
   m_Name: rock.003
   m_TagString: Untagged
@@ -29,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -14.259641, y: 1.0565901, z: -3.1531482}
-  m_LocalScale: {x: 874, y: 874, z: 874}
+  m_LocalScale: {x: 1010, y: 1010, z: 1010}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -91,8 +93,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4763284265148973889
-MeshCollider:
+--- !u!114 &-6601140065180950383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3362129268943368533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca06b6f5ac3a4f1239d46e30da490f89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AsteroidBehaviour
+--- !u!65 &6693865257039239891
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -109,7 +123,27 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3720551589674065424, guid: a0518557db3b561bd89d7e908d86773d, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.014902101, y: 0.024421623, z: 0.01438732}
+  m_Center: {x: 0.0009789444, y: 0.0012361215, z: -0.0017417354}
+--- !u!65 &7190298323242499827
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3362129268943368533}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.015947107, y: 0.02112584, z: 0.008358454}
+  m_Center: {x: 0.0015014489, y: -0.00017061974, z: 0.0058546998}

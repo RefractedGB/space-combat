@@ -15,8 +15,6 @@ public class AsteroidGenerator : MonoBehaviour
 
             Instantiate(asteroidStyle, new Vector3(Random.Range(-1250, 1250), Random.Range(-1250, 1250), Random.Range(-1250, 1250)), 
             new Quaternion(Random.Range(0,360), Random.Range(0,360), Random.Range(0,360),0));
-
-            Debug.Log("Asteroid spawned");
         }
     }
 }

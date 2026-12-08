@@ -1,10 +1,18 @@
+using System.Collections;
 using UnityEngine;
 
 public class playerHealth : MonoBehaviour
 {
-    PlayerFlight playerFlight;
-    CameraFollower cameraFollower;
+    private PlayerFlight playerFlight;
+    private PlayerWeapons playerWeapons;
+    [SerializeField] private GameObject cameraFollower;
     private int Health = 100;
+
+    void Start()
+    {
+        playerFlight = gameObject.GetComponent<PlayerFlight>();
+        playerWeapons = gameObject.GetComponent<PlayerWeapons>();
+    }
 
     void FixedUpdate()
     {
@@ -16,20 +24,16 @@ public class playerHealth : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.CompareTag("Enemy Bullet"))
-        {
-            Health -= 8;
-        }
-
-        else if(collision.gameObject.CompareTag("Enemy Missile"))
-        {
-            Health -= 73;
-        }
+        StartCoroutine(Explode());
     }
 
-    void Explode()
+    public IEnumerator Explode()
     {
         playerFlight.enabled = false;
-        cameraFollower.enabled = false;
+        playerWeapons.enabled = false;
+        cameraFollower.SetActive(false);
+        yield return new WaitForSeconds(1);
+        gameObject.SetActive(false);
+        yield return null;
     }
 }

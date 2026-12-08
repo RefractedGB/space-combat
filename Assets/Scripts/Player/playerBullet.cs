@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Animations;
 
@@ -24,6 +25,13 @@ public class playerBullet : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        StartCoroutine(Despawn());
+    }
+
+    private IEnumerator Despawn()
+    {
+        yield return new WaitForSeconds(0.1f);
         Destroy(gameObject);
+        yield return null;
     }
 }

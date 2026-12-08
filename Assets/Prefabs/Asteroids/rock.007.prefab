@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 1159476227748046203}
   - component: {fileID: 7914180673783769433}
   - component: {fileID: 8057595218163823060}
-  - component: {fileID: 4151968184595962139}
+  - component: {fileID: 6352155613465965710}
+  - component: {fileID: 2980954143235730668}
   m_Layer: 0
   m_Name: rock.007
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -17.93969, y: 0.8046661, z: -2.0686395}
-  m_LocalScale: {x: 923, y: 923, z: 923}
+  m_LocalScale: {x: 690, y: 690, z: 690}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -91,8 +92,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4151968184595962139
-MeshCollider:
+--- !u!114 &6352155613465965710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7642017391290215866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca06b6f5ac3a4f1239d46e30da490f89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AsteroidBehaviour
+--- !u!136 &2980954143235730668
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -109,7 +122,8 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -771945520528824427, guid: a0518557db3b561bd89d7e908d86773d, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.011977232
+  m_Height: 0.027681466
+  m_Direction: 2
+  m_Center: {x: 0.0008573757, y: -0.0036635192, z: 0.0023745657}
