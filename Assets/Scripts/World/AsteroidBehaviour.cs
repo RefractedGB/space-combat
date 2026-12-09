@@ -2,7 +2,14 @@ using UnityEngine;
 
 public class AsteroidBehaviour : MonoBehaviour
 {
-    private int Health = 7;
+    [SerializeField] private GameObject CrumblyEffect;
+
+    private int Health;
+
+    void Start()
+    {
+        Health = Random.Range(5, 11);
+    }
 
     void FixedUpdate()
     {
@@ -14,6 +21,7 @@ public class AsteroidBehaviour : MonoBehaviour
 
     private void Explode()
     {
+        Instantiate(CrumblyEffect, gameObject.transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 

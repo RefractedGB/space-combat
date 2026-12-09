@@ -104,6 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca06b6f5ac3a4f1239d46e30da490f89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidBehaviour
+  CrumblyEffect: {fileID: 4632229605551941366, guid: af923dde77ea28b3683539d8eee9959d, type: 3}
 --- !u!136 &8166434518779234843
 CapsuleCollider:
   m_ObjectHideFlags: 0

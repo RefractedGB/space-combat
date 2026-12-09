@@ -2030,6 +2030,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::playerHealth
   cameraFollower: {fileID: 480607990}
+  ExplodeEffect: {fileID: 3071444303401146178, guid: 00466de626bfc6105af49aef317588e3, type: 3}
 --- !u!65 &1166462632
 BoxCollider:
   m_ObjectHideFlags: 0

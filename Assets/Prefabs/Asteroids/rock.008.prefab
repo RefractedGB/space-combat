@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -13.787952, y: 0.9417629, z: 7.208135}
-  m_LocalScale: {x: 685, y: 685, z: 685}
+  m_LocalScale: {x: 217, y: 217, z: 217}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -104,6 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca06b6f5ac3a4f1239d46e30da490f89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidBehaviour
+  CrumblyEffect: {fileID: 4632229605551941366, guid: af923dde77ea28b3683539d8eee9959d, type: 3}
 --- !u!135 &7111287647410344619
 SphereCollider:
   m_ObjectHideFlags: 0
