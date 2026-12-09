@@ -1,37 +1,22 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MapBounds : MonoBehaviour
 {
     //[SerializeField] private GameObject player;
     [SerializeField] private TextMeshProUGUI leavingText;
     [SerializeField] private playerHealth playerHealth;
-
-    //private Vector3 playerPos;
-    //[SerializeField] private Vector3 minPlayerPos, maxPlayerPos;
     private bool outOfBounds;
-    private float destructTimer = 10f;
+    private float destructTimer = 10.49f;
 
     void Update()
     {
-        /*playerPos = player.transform.position;
-
-        if(playerPos.x < minPlayerPos.x || playerPos.y < minPlayerPos.y || playerPos.z < minPlayerPos.z ||
-           playerPos.x > maxPlayerPos.x || playerPos.y > maxPlayerPos.y || playerPos.z < maxPlayerPos.z)
-        {
-            outOfBounds = true;
-            Debug.Log("Out of Bounds");
-        }
-        else
-        {
-            outOfBounds = false;
-            destructTimer = 10f;
-        }*/
-
-        if(outOfBounds)
+        if(outOfBounds && destructTimer >= 0)
         {
             destructTimer -= Time.deltaTime;
-            leavingText.text = "Leaving Mission Area:\n Destruction in " + destructTimer.ToString();
+            leavingText.enabled = true;
+            leavingText.text = "Leaving Mission Area:\n Destruction in " + Mathf.Round(destructTimer).ToString();
         }
         if(destructTimer <= 0)
         {
@@ -51,7 +36,8 @@ public class MapBounds : MonoBehaviour
         if(collision.gameObject.CompareTag("Player"))
         {
             outOfBounds = false;
-            destructTimer = 10f;
+            destructTimer = 10.49f;
+            leavingText.enabled = false;
         }
     }
 }
