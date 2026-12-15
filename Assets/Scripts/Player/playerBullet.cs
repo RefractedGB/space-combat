@@ -5,6 +5,7 @@ using UnityEngine.Animations;
 public class playerBullet : MonoBehaviour
 {
     [SerializeField] private float speed, selfDestructTimer;
+    [SerializeField] private GameObject effect;
     private float timer;
     
     void Start()
@@ -30,6 +31,7 @@ public class playerBullet : MonoBehaviour
 
     private IEnumerator Despawn()
     {
+        Instantiate(effect, transform.position, transform.rotation);
         yield return new WaitForSeconds(0.1f);
         Destroy(gameObject);
         yield return null;

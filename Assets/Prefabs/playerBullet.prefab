@@ -155,3 +155,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::playerBullet
   speed: 500
   selfDestructTimer: 5
+  effect: {fileID: 4734578011622874379, guid: 0e381219e1b428b26b2f474b12115b75, type: 3}

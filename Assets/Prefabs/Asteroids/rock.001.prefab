@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4069693192130857392}
   - component: {fileID: 7533294033347159915}
   - component: {fileID: 2824771958835632860}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: rock.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -10.85102, y: 1.0565901, z: -1.1184804}
-  m_LocalScale: {x: 1172, y: 1172, z: 1172}
+  m_LocalScale: {x: 1188, y: 1188, z: 1188}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
