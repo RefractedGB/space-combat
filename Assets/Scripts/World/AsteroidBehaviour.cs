@@ -32,7 +32,6 @@ public class AsteroidBehaviour : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Trigger Detected");
         if(other.gameObject.CompareTag("PlayerBullet"))
         {
             Health --;

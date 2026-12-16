@@ -13,8 +13,7 @@ public class AsteroidGenerator : MonoBehaviour
             int scaleFactor = Random.Range(200, 1500);
             asteroidStyle.transform.localScale = new Vector3(scaleFactor, scaleFactor, scaleFactor);
 
-            Instantiate(asteroidStyle, new Vector3(Random.Range(-1250, 1250), Random.Range(-1250, 1250), Random.Range(-1250, 1250)), 
-            new Quaternion(Random.Range(0,360), Random.Range(0,360), Random.Range(0,360),0));
+            Instantiate(asteroidStyle, new Vector3(Random.Range(-1250, 1250), Random.Range(-1250, 1250), Random.Range(-1250, 1250)), new Quaternion(Random.Range(0,360), Random.Range(0,360), Random.Range(0,360),0), this.transform);
         }
     }
 }

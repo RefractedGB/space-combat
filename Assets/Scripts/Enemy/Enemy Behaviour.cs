@@ -1,5 +1,6 @@
 using System.Collections;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyBehaviour : MonoBehaviour
@@ -7,18 +8,20 @@ public class EnemyBehaviour : MonoBehaviour
     private GameObject player;
     [SerializeField] private GameObject missile, explosionEffect;
     private Rigidbody rb;
-    [SerializeField] private float  travelSpeed,  turnSpeed, rayDistance, LockOnTimer;
+    [SerializeField] private float  travelSpeed,  turnSpeed, rayDistance, maxLockOnTimer;
     [SerializeField] private Transform TopRay, LeftRay, BottomRay, RightRay;
     private LayerMask dangerLayer;
     private bool  dead = false;
-    private float health = 5;
+    private float health = 5, lockOnTimer;
     private Vector3 safeDirection;
+    private Quaternion playerRotationVector;
 
     void Start()
     {
         player = FindAnyObjectByType<playerHealth>().gameObject; //Find the player through one of the scripts attached to them. There is only ever one player so this shouldn't become a problem
         dangerLayer = LayerMask.GetMask("Obstacle");
         rb = gameObject.GetComponent<Rigidbody>();
+        lockOnTimer = maxLockOnTimer;
     }
 
 
@@ -43,25 +46,27 @@ public class EnemyBehaviour : MonoBehaviour
         }
 
 
-        /*if()
+        if(Vector3.Dot(gameObject.transform.forward, (player.transform.position - transform.position).normalized) >= 0.7)
         {
             Debug.Log("Locking on to player");
-            LockOnTimer -= Time.deltaTime;
+            lockOnTimer -= Time.deltaTime;
 
-            if(LockOnTimer <= 0)
+            if(lockOnTimer <= 0)
             {
+                Debug.Log("Missile alert");
                 Instantiate(missile, new Vector3(transform.position.x +1,transform.position.y -1,0), transform.rotation);
+                lockOnTimer = maxLockOnTimer;
             }
-        }*/
+        }
     }
     void FollowPlayer()
     {
         //Get difference between enemy and player locations
         Vector3 playerdirection = player.transform.position - transform.position;
         //Turn the location difference into a rotation difference
-        Quaternion rotationVector = Quaternion.LookRotation(playerdirection, transform.up);
+        playerRotationVector = Quaternion.LookRotation(playerdirection, transform.up);
         //Adjust rotation and move forwards in the new direction
-        transform.rotation = Quaternion.Lerp(gameObject.transform.rotation, rotationVector, turnSpeed * Time.deltaTime);
+        transform.rotation = Quaternion.Lerp(gameObject.transform.rotation, playerRotationVector, turnSpeed * Time.deltaTime);
         rb.linearVelocity = transform.forward * travelSpeed;
     }
 
@@ -70,8 +75,8 @@ public class EnemyBehaviour : MonoBehaviour
         //Move forward at the normal speed
         rb.linearVelocity = transform.forward * travelSpeed;
         //Change direction to where there will be empty space
-        Quaternion rotationValue = Quaternion.LookRotation(direction, transform.up);
-        transform.rotation = Quaternion.Lerp(gameObject.transform.rotation, rotationValue, turnSpeed);
+        playerRotationVector = Quaternion.LookRotation(direction, transform.up);
+        transform.rotation = Quaternion.Lerp(gameObject.transform.rotation, playerRotationVector, turnSpeed);
         Debug.Log("Avoiding Obstacle");
     }
 
