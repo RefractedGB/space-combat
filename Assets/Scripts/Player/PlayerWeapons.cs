@@ -6,6 +6,7 @@ public class PlayerWeapons : MonoBehaviour
 {
     //Initialisations
     public InputAction FireGun, FireMissile, SwitchTarget; //References to control scheme
+    [SerializeField] private AudioSource Audios;
     [SerializeField] private GameObject Bullet, Missile; //References to weapons to be instantiated
     [SerializeField] private GameObject[] Cannons;
     private GameObject currentCannon;
@@ -33,6 +34,7 @@ public class PlayerWeapons : MonoBehaviour
     void Start()
     {
         currentCannon = Cannons[0];
+        Audios = GetComponent<AudioSource>();
     }
 
     void FixedUpdate()
@@ -47,6 +49,7 @@ public class PlayerWeapons : MonoBehaviour
     {
         canShoot = false;
         Instantiate(Bullet, currentCannon.transform.position, transform.rotation, gameObject.transform);
+        Audios.Play();
         if(currentCannon == Cannons[Cannons.Length -1])
         {
             currentCannon = Cannons[0];
