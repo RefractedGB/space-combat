@@ -1,11 +1,10 @@
 using System.Collections;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyBehaviour : MonoBehaviour
 {
     private GameObject player;
+    private EnemySpawner spawner;
     [SerializeField] private GameObject missile, explosionEffect;
     private Rigidbody rb;
     [SerializeField] private float  travelSpeed,  turnSpeed, rayDistance, maxLockOnTimer;
@@ -19,42 +18,47 @@ public class EnemyBehaviour : MonoBehaviour
     void Start()
     {
         player = FindAnyObjectByType<playerHealth>().gameObject; //Find the player through one of the scripts attached to them. There is only ever one player so this shouldn't become a problem
-        dangerLayer = LayerMask.GetMask("Obstacle");
-        rb = gameObject.GetComponent<Rigidbody>();
-        lockOnTimer = maxLockOnTimer;
+        dangerLayer = LayerMask.GetMask("Obstacle"); //This is the layer the enemy wants to avoid crashhing into
+        rb = gameObject.GetComponent<Rigidbody>(); //rb is necessary for movement
+        lockOnTimer = maxLockOnTimer; //maxLockOn is the amount of time the enemy needs to look at a player to shoot a missile at them
+        spawner = FindAnyObjectByType<EnemySpawner>(); //The script managing enemy waves
     }
 
 
-    void Update()
+    void FixedUpdate()
     {
         //SafetyCheck fires Raycasts from pre determined points that look for obstacles, if any of them return true the enemy will attempt to dodge it, using bias as the new direction to turn
         safeDirection = SafetyCheck();
-        //If safeDirection hasn't changed then it follows the player, else it tries to dodge
-        if(safeDirection == Vector3.zero && !dead)
-        {
-            FollowPlayer();
-        }
-        else if(!dead)
-        {
-            SaveYourself(safeDirection);
+        
+        //If the enemy isn't dead and safeDirection hasn't changed then it follows the player, else it tries to dodge
+        if(!dead)
+        {     
+            if(safeDirection == Vector3.zero)
+            {
+                FollowPlayer();
+            }
+            else
+            {
+                SaveYourself(safeDirection);
+            }
         }
 
-        //If the enemy is shot it needs to die
-        if(health <= 0)
+        //If the enemy is shot enough it needs to die, check for dead as we only want to call this once
+        if(health <= 0 && !dead)
         {
             Explode();
         }
 
-
+        //If the enemy is facing the player,
         if(Vector3.Dot(gameObject.transform.forward, (player.transform.position - transform.position).normalized) >= 0.7)
         {
-            Debug.Log("Locking on to player");
+            //Count down the lock on timer
             lockOnTimer -= Time.deltaTime;
 
-            if(lockOnTimer <= 0)
+            //When the timer reaches zero, fire a missile then reset the timer
+            if(lockOnTimer <= 0 && !dead)
             {
-                Debug.Log("Missile alert");
-                Instantiate(missile, new Vector3(transform.position.x +1,transform.position.y -1,0), transform.rotation);
+                Instantiate(missile, new Vector3(transform.position.x +1,transform.position.y - 0.5f,0), transform.rotation);
                 lockOnTimer = maxLockOnTimer;
             }
         }
@@ -83,7 +87,7 @@ public class EnemyBehaviour : MonoBehaviour
     Vector3 SafetyCheck()
     {
 
-        //Reset all checks since last frame
+        //make a new set of checks since last frame
         bool TopDanger = false;
         bool RightDanger = false;
         bool LeftDanger = false;
@@ -148,10 +152,12 @@ public class EnemyBehaviour : MonoBehaviour
 
     private IEnumerator Explode()
     {
+        //prevent all further actions to try and hurt the player or move more, then destroy self and make an explosion effect
         dead = true;
         yield return new WaitForSeconds(1f);
         Instantiate(explosionEffect, transform.position, transform.rotation);
         Destroy(gameObject);
+        spawner.subtractEnemy();
         yield return null;
     }
     void OnCollisionEnter(Collision collision)

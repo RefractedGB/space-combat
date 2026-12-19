@@ -956,9 +956,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
   missile: {fileID: 1512404863359703388, guid: 0ea323a20124aed77a6bcabc865027c1, type: 3}
   explosionEffect: {fileID: 3071444303401146178, guid: 00466de626bfc6105af49aef317588e3, type: 3}
-  travelSpeed: 40
-  turnSpeed: 1
+  travelSpeed: 80
+  turnSpeed: 3
   rayDistance: 250
+  maxLockOnTimer: 5
   TopRay: {fileID: 6019503568688936672}
   LeftRay: {fileID: 3779329762307182935}
   BottomRay: {fileID: 5342159680002104464}

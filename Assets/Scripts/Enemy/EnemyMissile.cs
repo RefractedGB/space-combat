@@ -9,15 +9,16 @@ public class EnemyMissile : MonoBehaviour
     private Quaternion playerRotationVector;
     private GameObject player;
     private Rigidbody rb;
+    private bool dead = false;
 
-    void Start()
+    void Awake()
     {
         player = FindAnyObjectByType<playerHealth>().gameObject;
         rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
             if(Vector3.Dot(gameObject.transform.forward, (player.transform.position - transform.position).normalized) >= 0.7)
             {
@@ -36,7 +37,7 @@ public class EnemyMissile : MonoBehaviour
             countdownTimer -= Time.deltaTime;
         }
 
-        if(countdownTimer <= 0)
+        if(countdownTimer <= 0 && !dead)
         {
             explode();
         }
@@ -44,12 +45,16 @@ public class EnemyMissile : MonoBehaviour
 
     void explode()
     {
+        dead = true;
         Instantiate(explosionEffect, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 
     void OnCollisionEnter(Collision collision)
     {
-        explode();
+        if(!dead)
+        {
+            explode();
+        }
     }
 }
