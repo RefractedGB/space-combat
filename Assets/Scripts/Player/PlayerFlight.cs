@@ -33,6 +33,7 @@ public class PlayerFlight : MonoBehaviour
     {
         // Call flight controls and thrust, if asked
         Manouvre();
+        //Call thrust if the trigger / button isn't returning 0
         if(Thruster.ReadValue<float>() != 0)
         {
             Thrust();

@@ -30,7 +30,7 @@ public class EnemyBehaviour : MonoBehaviour
         //SafetyCheck fires Raycasts from pre determined points that look for obstacles, if any of them return true the enemy will attempt to dodge it, using bias as the new direction to turn
         safeDirection = SafetyCheck();
         
-        //If the enemy isn't dead and safeDirection hasn't changed then it follows the player, else it tries to dodge
+        //If the enemy isn't dead and safeDirection hasn't changed then it follows the player, else it tries to dodge the object
         if(!dead)
         {     
             if(safeDirection == Vector3.zero)
@@ -41,12 +41,6 @@ public class EnemyBehaviour : MonoBehaviour
             {
                 SaveYourself(safeDirection);
             }
-        }
-
-        //If the enemy is shot enough it needs to die, check for dead as we only want to call this once
-        if(health <= 0 && !dead)
-        {
-            Explode();
         }
 
         //If the enemy is facing the player,
@@ -162,13 +156,14 @@ public class EnemyBehaviour : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision)
     {
+        //If the enemy has collided with anything it has crashed and needs to die
         StartCoroutine(Explode());
     }
     void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.CompareTag("PlayerBullet"))
         {
-            health--;
+            StartCoroutine(Explode()); //one shot, one kill as these guys are really hard to shoot
         }
     }
 
